@@ -4,13 +4,11 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.ViewModel.Game
+namespace ChessAnalyzer.ViewModel.Game
 {
     using Chess.Model.Command;
     using Chess.Model.Game;
     using Chess.Model.Rule;
-    using Chess.ViewModel.Command;
-    using Chess.ViewModel.Visitor;
     using System;
     using System.Collections.Generic;
     using System.ComponentModel;
@@ -163,8 +161,8 @@ namespace Chess.ViewModel.Game
         /// <param name="column">The column of the field.</param>
         public void Select(int row, int column)
         {
-            var position = new Position(row, column);
-            var field = this.Board.GetField(position);
+            Position position = new(row, column);
+            FieldVM field = this.Board.GetField(position);
 
             if (this.Board.Source == field)
             {
@@ -172,8 +170,8 @@ namespace Chess.ViewModel.Game
                 return;
             }
 
-            var updates = this.Board.GetUpdates(field);
-            var selectedUpdate = this.updateSelector(updates);
+            IList<Update> updates = this.Board.GetUpdates(field);
+            Update selectedUpdate = this.updateSelector(updates);
             this.Board.ClearUpdates();
 
             if (selectedUpdate != null)
@@ -183,7 +181,7 @@ namespace Chess.ViewModel.Game
             }
             else if (this.game.Board.IsOccupied(position, this.game.ActivePlayer.Color))
             {
-                var newUpdates = this.rulebook.GetUpdates(this.Game, position);
+                IEnumerable<Update> newUpdates = this.rulebook.GetUpdates(this.Game, position);
                 this.Board.SetSource(position);
                 this.Board.SetTargets(newUpdates);
             }

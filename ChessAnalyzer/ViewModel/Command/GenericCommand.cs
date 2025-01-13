@@ -4,7 +4,7 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.ViewModel.Command
+namespace ChessAnalyser.ViewModel.Command
 {
     using System;
     using System.Windows.Input;

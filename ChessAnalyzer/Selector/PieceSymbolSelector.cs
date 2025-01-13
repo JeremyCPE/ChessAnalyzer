@@ -4,28 +4,15 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
+using Chess.Model.Piece;
+
 namespace ChessAnalyser.Views.Selector
 {
     /// <summary>
     /// Represents a template selector which selects the right look for chess piece based on its type.
     /// </summary>
-    public class PieceSymbolSelector : DataTemplateSelector, IChessPieceVisitor<string>
+    public class PieceSymbolSelector : IChessPieceVisitor<string>
     {
-        /// <summary>
-        /// Select the right look for chess piece based on its type.
-        /// </summary>
-        /// <param name="item">The chess piece for which the data template is selected.</param>
-        /// <param name="container">The container of the styled item.</param>
-        /// <returns>The data template for the chess piece, as can be found in the application resources.</returns>
-        public override DataTemplate SelectTemplate(object item, DependencyObject container)
-        {
-            if (item is IChessPieceVisitable piece)
-            {
-                return Application.Current.FindResource(piece.Accept(this)) as DataTemplate;
-            }
-
-            return base.SelectTemplate(item, container);
-        }
 
         /// <summary>
         /// Gets the resource string for the bishop chess piece.
@@ -34,7 +21,7 @@ namespace ChessAnalyser.Views.Selector
         /// <returns>The string identifying the resource in the application resources.</returns>
         public string Visit(Bishop bishop)
         {
-            return ToResourceString(bishop, "Bishop");
+            return ToResourceString(bishop, "b");
         }
 
         /// <summary>
@@ -44,7 +31,7 @@ namespace ChessAnalyser.Views.Selector
         /// <returns>The string identifying the resource in the application resources.</returns>
         public string Visit(King king)
         {
-            return ToResourceString(king, "King");
+            return ToResourceString(king, "k");
         }
 
         /// <summary>
@@ -54,7 +41,7 @@ namespace ChessAnalyser.Views.Selector
         /// <returns>The string identifying the resource in the application resources.</returns>
         public string Visit(Knight knight)
         {
-            return ToResourceString(knight, "Knight");
+            return ToResourceString(knight, "n");
         }
 
         /// <summary>
@@ -64,7 +51,7 @@ namespace ChessAnalyser.Views.Selector
         /// <returns>The string identifying the resource in the application resources.</returns>
         public string Visit(Pawn pawn)
         {
-            return ToResourceString(pawn, "Pawn");
+            return ToResourceString(pawn, "p");
         }
 
         /// <summary>
@@ -74,7 +61,7 @@ namespace ChessAnalyser.Views.Selector
         /// <returns>The string identifying the resource in the application resources.</returns>
         public string Visit(Queen queen)
         {
-            return ToResourceString(queen, "Queen");
+            return ToResourceString(queen, "q");
         }
 
         /// <summary>
@@ -84,7 +71,7 @@ namespace ChessAnalyser.Views.Selector
         /// <returns>The string identifying the resource in the application resources.</returns>
         public string Visit(Rook rook)
         {
-            return ToResourceString(rook, "Rook");
+            return ToResourceString(rook, "r");
         }
 
         /// <summary>
@@ -93,15 +80,15 @@ namespace ChessAnalyser.Views.Selector
         /// <param name="piece">The chess piece whose color is analyzed.</param>
         /// <param name="form">The string that is appended to the prefix.</param>
         /// <returns>
-        /// Returns "white" + <paramref name="form"/> if the chess piece is white.
-        /// Returns "black" + <paramref name="form"/> if the chess piece is back.
+        /// Returns "w" + <paramref name="form"/> if the chess piece is white.
+        /// Returns "b" + <paramref name="form"/> if the chess piece is back.
         /// </returns>
         private static string ToResourceString(ChessPiece piece, string form)
         {
             return
-                piece.Color == Color.Parse("white")
-                    ? "white" + form
-                    : "black" + form;
+                piece.Color == Chess.Model.Piece.Color.White
+                    ? "w" + form
+                    : "b" + form;
         }
     }
 }

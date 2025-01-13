@@ -4,7 +4,7 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.ViewModel.Game
+namespace ChessAnalyzer.ViewModel.Game
 {
     using System.ComponentModel;
 

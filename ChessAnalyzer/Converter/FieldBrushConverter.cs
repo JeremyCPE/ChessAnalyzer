@@ -4,12 +4,10 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.View.Converter
+namespace ChessAnalyser.Converter
 {
     using System;
     using System.Globalization;
-    using System.Windows.Data;
-    using System.Windows.Media;
 
     /// <summary>
     /// Represents a converter between a field position and a brush indicating white or black.
@@ -50,8 +48,8 @@ namespace Chess.View.Converter
                 return null;
             }
 
-            var rowObj = values[0];
-            var columnObj = values[1];
+            object rowObj = values[0];
+            object columnObj = values[1];
 
             if (rowObj is int row && columnObj is int column)
             {

@@ -4,12 +4,11 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.ViewModel.Game
+namespace ChessAnalyzer.ViewModel.Game
 {
     using Chess.Model.Command;
     using Chess.Model.Game;
-    using Chess.ViewModel.Piece;
-    using Chess.ViewModel.Visitor;
+    using ChessAnalyzer.ViewModel.Visitor;
     using System;
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
@@ -41,14 +40,14 @@ namespace Chess.ViewModel.Game
         /// <param name="board">The current chess board state.</param>
         public BoardVM(Board board)
         {
-            var pieces = board.Select(p => new PlacedPieceVM(p));
-            var fieldArray = new FieldVM[8, 8];
-            var fieldVMs =
+            IEnumerable<PlacedPieceVM> pieces = board.Select(p => new PlacedPieceVM(p));
+            FieldVM[,] fieldArray = new FieldVM[8, 8];
+            IEnumerable<FieldVM> fieldVMs =
                from row in Enumerable.Range(0, 8)
                from column in Enumerable.Range(0, 8)
                select new FieldVM(row, column);
 
-            foreach (var field in fieldVMs)
+            foreach (FieldVM? field in fieldVMs)
             {
                 fieldArray[field.Row, field.Column] = field;
             }
@@ -82,8 +81,8 @@ namespace Chess.ViewModel.Game
         {
             get
             {
-                var rowCount = this.fields.GetLength(0);
-                var columnCount = this.fields.GetLength(1);
+                int rowCount = this.fields.GetLength(0);
+                int columnCount = this.fields.GetLength(1);
 
                 return
                     from row in Enumerable.Range(0, rowCount)
@@ -97,7 +96,7 @@ namespace Chess.ViewModel.Game
         /// </summary>
         public void CleanUp()
         {
-            foreach (var piece in this.Pieces.Where(p => p.Removed).ToList())
+            foreach (PlacedPieceVM? piece in this.Pieces.Where(p => p.Removed).ToList())
             {
                 this.Pieces.Remove(piece);
             }
@@ -124,7 +123,7 @@ namespace Chess.ViewModel.Game
                 this.Source = null;
             }
 
-            foreach (var target in this.targets.Keys)
+            foreach (FieldVM target in this.targets.Keys)
             {
                 target.IsTarget = false;
             }
@@ -138,7 +137,7 @@ namespace Chess.ViewModel.Game
         /// <param name="updates">The game state updates a chess player can choose from.</param>
         public void SetTargets(IEnumerable<Update> updates)
         {
-            foreach (var update in updates)
+            foreach (Update update in updates)
             {
                 update.Command.Accept(this.targetSetter)(update, this);
             }
@@ -151,7 +150,7 @@ namespace Chess.ViewModel.Game
         /// <returns>A list of updates the user can choose from.</returns>
         public IList<Update> GetUpdates(FieldVM field)
         {
-            if (this.targets.TryGetValue(field, out var updates))
+            if (this.targets.TryGetValue(field, out List<Update>? updates))
             {
                 return updates;
             }
@@ -165,7 +164,7 @@ namespace Chess.ViewModel.Game
         /// <param name="position">The position of the selected source field.</param>
         public void SetSource(Position position)
         {
-            var field = this.fields[position.Row, position.Column];
+            FieldVM field = this.fields[position.Row, position.Column];
             field.IsTarget = true;
             this.Source = field;
         }
@@ -177,10 +176,10 @@ namespace Chess.ViewModel.Game
         /// <param name="update">The update to be added to the field.</param>
         public void AddUpdate(Position position, Update update)
         {
-            var field = this.fields[position.Row, position.Column];
+            FieldVM field = this.fields[position.Row, position.Column];
             field.IsTarget = true;
 
-            if (this.targets.TryGetValue(field, out var updates))
+            if (this.targets.TryGetValue(field, out List<Update>? updates))
             {
                 updates.Add(update);
             }
@@ -196,7 +195,7 @@ namespace Chess.ViewModel.Game
         /// <param name="command">The move command to be executed.</param>
         public void Execute(MoveCommand command)
         {
-            var piece = this.Pieces.FirstOrDefault
+            PlacedPieceVM? piece = this.Pieces.FirstOrDefault
             (
                 p => !p.Removed && p.Position.Equals(command.Source)
             );
@@ -213,7 +212,7 @@ namespace Chess.ViewModel.Game
         /// <param name="command">The remove command to be executed.</param>
         public void Execute(RemoveCommand command)
         {
-            var piece = this.Pieces.FirstOrDefault
+            PlacedPieceVM? piece = this.Pieces.FirstOrDefault
             (
                 p => !p.Removed && p.Position.Equals(command.Position)
             );

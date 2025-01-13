@@ -4,11 +4,10 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.ViewModel.Piece
+namespace ChessAnalyzer.ViewModel.Game
 {
     using Chess.Model.Game;
     using Chess.Model.Piece;
-    using Chess.ViewModel.Game;
     using System;
     using System.ComponentModel;
 

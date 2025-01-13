@@ -6,6 +6,10 @@
 //-----------------------------------------------------------------------
 namespace ChessAnalyzer.Views.Selector
 {
+    using Chess.Model.Command;
+    using Chess.Model.Data;
+    using Chess.Model.Game;
+    using Chess.Model.Piece;
     using System.Collections.Generic;
 
     /// <summary>
@@ -73,7 +77,7 @@ namespace ChessAnalyzer.Views.Selector
         /// </returns>
         public IMaybe<ChessPiece> Visit(SequenceCommand command)
         {
-            var firstResult = command.FirstCommand.Accept(this);
+            IMaybe<ChessPiece> firstResult = command.FirstCommand.Accept(this);
 
             if (firstResult.HasValue)
             {

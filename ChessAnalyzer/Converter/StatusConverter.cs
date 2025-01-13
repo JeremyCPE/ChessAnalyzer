@@ -4,14 +4,11 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.View.Converter
+namespace ChessAnalyzer.Converter
 {
     using Chess.Model.Game;
     using System;
     using System.Globalization;
-    using System.Windows;
-    using System.Windows.Data;
-    using System.Windows.Media;
 
     /// <summary>
     /// Represents a converter from a chess game status to specific types.

@@ -4,8 +4,9 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.View.Window
+namespace ChessAnalyser.Views
 {
+    using Chess.Model.Piece;
     using System.Collections.Generic;
 
     /// <summary>
@@ -52,7 +53,7 @@ namespace Chess.View.Window
             // ... but StyleCop refused to see the variable "piece" as a local variable.
             if (sender is FrameworkElement element)
             {
-                var piece = element.Tag as ChessPiece;
+                ChessPiece piece = element.Tag as ChessPiece;
 
                 if (piece != null)
                 {

@@ -66,15 +66,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <MauiXaml Update="Views\Icon\ExitIcon.xaml">
-        <Generator>MSBuild:Compile</Generator>
-      </MauiXaml>
-      <MauiXaml Update="Views\Icon\NewIcon.xaml">
-        <Generator>MSBuild:Compile</Generator>
-      </MauiXaml>
-      <MauiXaml Update="Views\Icon\UndoIcon.xaml">
-        <Generator>MSBuild:Compile</Generator>
-      </MauiXaml>
       <MauiXaml Update="Views\MainPage.xaml">
         <SubType>Designer</SubType>
       </MauiXaml>
@@ -94,6 +85,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\..\Chess.NET\Chess.Model\Chess.Model.csproj" />
       <ProjectReference Include="..\ChessAnalyser.Model\ChessAnalyser.Model.csproj" />
       <ProjectReference Include="..\ChessAnalyserService\ChessAnalyser.Service.csproj" />
     </ItemGroup>

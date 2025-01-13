@@ -4,7 +4,7 @@
 // </copyright>
 // <author>Michael Szvetits</author>
 //-----------------------------------------------------------------------
-namespace Chess.ViewModel.Visitor
+namespace ChessAnalyzer.ViewModel.Visitor
 {
     using Chess.Model.Command;
     using Chess.Model.Data;
