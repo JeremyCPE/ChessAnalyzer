@@ -7,11 +7,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChessAnalyzer", "ChessAnaly
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChessAnalyzer.Test", "ChessAnalyzer.Test\ChessAnalyzer.Test.csproj", "{CBF1A624-3A77-4BD5-8FE9-58BC2D0D766B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChessAnalyser.Service", "ChessAnalyserService\ChessAnalyser.Service.csproj", "{9A0B4954-4D0B-4D70-A6FC-9E0A72BEDA39}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChessAnalyzer.Core", "ChessAnalyzer.Core\ChessAnalyzer.Core.csproj", "{7F2E4186-B3D0-4F53-AF70-E69835717014}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChessAnalyser.Model", "ChessAnalyser.Model\ChessAnalyser.Model.csproj", "{D9E22DEA-88B7-4097-AE32-E719704031BB}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chess.Model", "..\..\Chess.NET\Chess.Model\Chess.Model.csproj", "{F8C6706A-EA31-48D3-8AC9-A11F79ED6102}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChessAnalyzer.Cli", "ChessAnalyzer.Cli\ChessAnalyzer.Cli.csproj", "{3A6D7D62-D6F2-4E1E-AC90-C1899B6A77F3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -28,18 +26,14 @@ Global
 		{CBF1A624-3A77-4BD5-8FE9-58BC2D0D766B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CBF1A624-3A77-4BD5-8FE9-58BC2D0D766B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CBF1A624-3A77-4BD5-8FE9-58BC2D0D766B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{9A0B4954-4D0B-4D70-A6FC-9E0A72BEDA39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9A0B4954-4D0B-4D70-A6FC-9E0A72BEDA39}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9A0B4954-4D0B-4D70-A6FC-9E0A72BEDA39}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{9A0B4954-4D0B-4D70-A6FC-9E0A72BEDA39}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D9E22DEA-88B7-4097-AE32-E719704031BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D9E22DEA-88B7-4097-AE32-E719704031BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D9E22DEA-88B7-4097-AE32-E719704031BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D9E22DEA-88B7-4097-AE32-E719704031BB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F8C6706A-EA31-48D3-8AC9-A11F79ED6102}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F8C6706A-EA31-48D3-8AC9-A11F79ED6102}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F8C6706A-EA31-48D3-8AC9-A11F79ED6102}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F8C6706A-EA31-48D3-8AC9-A11F79ED6102}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F2E4186-B3D0-4F53-AF70-E69835717014}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F2E4186-B3D0-4F53-AF70-E69835717014}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F2E4186-B3D0-4F53-AF70-E69835717014}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F2E4186-B3D0-4F53-AF70-E69835717014}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A6D7D62-D6F2-4E1E-AC90-C1899B6A77F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A6D7D62-D6F2-4E1E-AC90-C1899B6A77F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A6D7D62-D6F2-4E1E-AC90-C1899B6A77F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A6D7D62-D6F2-4E1E-AC90-C1899B6A77F3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

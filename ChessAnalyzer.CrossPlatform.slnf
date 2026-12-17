@@ -1,0 +1,10 @@
+{
+  "solution": {
+    "path": "ChessAnalyzer.sln",
+    "projects": [
+      "ChessAnalyzer.Cli\\ChessAnalyzer.Cli.csproj",
+      "ChessAnalyzer.Core\\ChessAnalyzer.Core.csproj",
+      "ChessAnalyzer.Test\\ChessAnalyzer.Test.csproj"
+    ]
+  }
+}
