@@ -24,6 +24,10 @@ Game 1: Paul Morphy - Duke Karl / Count Isouard, 1-0
 
 Scores are in pawns and seen by White. "cp" means hundredths of a pawn.
 
+The same game in the Windows app (screenshot taken by the CI):
+
+![The Windows app shows the board after 9... b5, graded as a mistake, with Na6 as the best move](docs/windows-app.png)
+
 ## Install
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and
