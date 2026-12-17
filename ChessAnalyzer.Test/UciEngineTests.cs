@@ -20,6 +20,14 @@ public class UciEngineTests
     [InlineData("")]
     public void Ignores_a_line_without_an_exact_score(string line) => Assert.Null(UciEngine.ReadScore(line));
 
+    [Fact]
+    public async Task Names_the_program_that_is_not_a_chess_engine()
+    {
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => UciEngine.StartAsync("dotnet", depth: 1));
+
+        Assert.Contains("'dotnet'", error.Message);
+    }
+
     [StockfishFact]
     public async Task Stockfish_finds_a_mate_in_one()
     {

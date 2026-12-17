@@ -46,9 +46,11 @@ public sealed class UciEngine : IChessEngine
             await engine.NewGameAsync(cancellationToken);
             return engine;
         }
-        catch
+        catch (Exception e)
         {
             await engine.DisposeAsync();
+            if (e is IOException or InvalidOperationException)
+                throw new InvalidOperationException($"'{path}' stopped before it answered as a UCI chess engine.", e);
             throw;
         }
     }
