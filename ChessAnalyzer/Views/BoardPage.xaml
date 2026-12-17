@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ChessAnalyzer.ViewModels"
+             x:Class="ChessAnalyzer.Views.BoardPage"
+             x:DataType="viewModels:BoardViewModel"
+             Title="{Binding Title}">
+
+    <VerticalStackLayout Padding="20" Spacing="14">
+
+        <!-- The 64 squares are added in the code-behind. -->
+        <Grid x:Name="Board" HorizontalOptions="Center" />
+
+        <Grid ColumnDefinitions="Auto,*,Auto" WidthRequest="504">
+            <Button Text="◀" AutomationId="Previous" Command="{Binding PreviousCommand}" />
+            <Label Grid.Column="1" AutomationId="Move" Text="{Binding MoveLabel}" FontSize="18"
+                   HorizontalTextAlignment="Center" VerticalOptions="Center" />
+            <Button Grid.Column="2" Text="▶" AutomationId="Next" Command="{Binding NextCommand}" />
+        </Grid>
+
+        <Button Text="Analyse with Stockfish" AutomationId="Analyse" HorizontalOptions="Center"
+                Command="{Binding AnalyseCommand}" />
+        <Label AutomationId="Analysis" Text="{Binding AnalysisLabel}" FontSize="16" HorizontalTextAlignment="Center" />
+    </VerticalStackLayout>
+</ContentPage>
