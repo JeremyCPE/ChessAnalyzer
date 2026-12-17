@@ -6,20 +6,19 @@
              x:DataType="viewModels:BoardViewModel"
              Title="{Binding Title}">
 
-    <VerticalStackLayout Padding="20" Spacing="14">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="24" Padding="20">
 
         <!-- The 64 squares are added in the code-behind. -->
-        <Grid x:Name="Board" HorizontalOptions="Center" />
+        <Grid x:Name="Board" VerticalOptions="Start" />
 
-        <Grid ColumnDefinitions="Auto,*,Auto" WidthRequest="504">
-            <Button Text="◀" AutomationId="Previous" Command="{Binding PreviousCommand}" />
-            <Label Grid.Column="1" AutomationId="Move" Text="{Binding MoveLabel}" FontSize="18"
-                   HorizontalTextAlignment="Center" VerticalOptions="Center" />
-            <Button Grid.Column="2" Text="▶" AutomationId="Next" Command="{Binding NextCommand}" />
-        </Grid>
-
-        <Button Text="Analyse with Stockfish" AutomationId="Analyse" HorizontalOptions="Center"
-                Command="{Binding AnalyseCommand}" />
-        <Label AutomationId="Analysis" Text="{Binding AnalysisLabel}" FontSize="16" HorizontalTextAlignment="Center" />
-    </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="1" Spacing="16">
+            <Label AutomationId="Move" Text="{Binding MoveLabel}" FontSize="20" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="◀" AutomationId="Previous" Command="{Binding PreviousCommand}" />
+                <Button Grid.Column="1" Text="▶" AutomationId="Next" Command="{Binding NextCommand}" />
+            </Grid>
+            <Button Text="Analyse with Stockfish" AutomationId="Analyse" Command="{Binding AnalyseCommand}" />
+            <Label AutomationId="Analysis" Text="{Binding AnalysisLabel}" FontSize="16" />
+        </VerticalStackLayout>
+    </Grid>
 </ContentPage>

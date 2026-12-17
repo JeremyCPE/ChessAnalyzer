@@ -48,9 +48,17 @@ try {
     Wait-Text 'Move' '^9\.\.\. b5' 10
 }
 finally {
-    $screen = [Windows.Forms.Screen]::PrimaryScreen.Bounds
-    $bitmap = [Drawing.Bitmap]::new($screen.Width, $screen.Height)
-    [Drawing.Graphics]::FromImage($bitmap).CopyFromScreen($screen.Location, [Drawing.Point]::Empty, $screen.Size)
+    $area = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+    $window = [Windows.Automation.AutomationElement]::RootElement.FindFirst(
+        [Windows.Automation.TreeScope]::Children,
+        [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ProcessIdProperty, $app.Id))
+    if ($window) {
+        # Windows adds an invisible border of about 8 pixels on the left, on the right and at the bottom.
+        $r = $window.Current.BoundingRectangle
+        $area.Intersect([Drawing.Rectangle]::new($r.X + 8, $r.Y, $r.Width - 16, $r.Height - 8))
+    }
+    $bitmap = [Drawing.Bitmap]::new($area.Width, $area.Height)
+    [Drawing.Graphics]::FromImage($bitmap).CopyFromScreen($area.Location, [Drawing.Point]::Empty, $area.Size)
     $bitmap.Save($Screenshot)
     if (-not $app.HasExited) { $app.Kill() }
 }

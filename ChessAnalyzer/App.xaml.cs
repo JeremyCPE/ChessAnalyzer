@@ -15,7 +15,7 @@ public partial class App : Application
         if (Environment.GetCommandLineArgs() is [_, var path, ..] && File.Exists(path))
             shell.Loaded += async (_, _) => await OpenFileAsync(shell, path);
 
-        return new Window(shell) { Title = "ChessAnalyzer", Width = 760, Height = 860 };
+        return new Window(shell) { Title = "ChessAnalyzer", Width = 800, Height = 620 };
     }
 
     private static async Task OpenFileAsync(AppShell shell, string path)
