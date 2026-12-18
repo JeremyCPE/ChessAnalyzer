@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  STOCKFISH_URL: https://github.com/official-stockfish/Stockfish/releases/download/sf_19
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  core:
+    name: Core and command line (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Download Stockfish
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/stockfish.tar.gz" "$STOCKFISH_URL/stockfish-linux-x86-64-universal.tar.gz"
+          echo "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f  $RUNNER_TEMP/stockfish.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/stockfish.tar.gz" -C "$RUNNER_TEMP"
+          echo "STOCKFISH_PATH=$(find "$RUNNER_TEMP/stockfish" -type f -name 'stockfish*' -perm -u+x | head -n 1)" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: dotnet build ChessAnalyzer.CrossPlatform.slnf --configuration Release
+
+      - name: Test
+        run: dotnet test ChessAnalyzer.CrossPlatform.slnf --configuration Release --no-build --collect "XPlat Code Coverage"
+
+      - name: Analyse the sample game
+        run: dotnet run --project ChessAnalyzer.Cli --configuration Release --no-build -- --file samples/opera-game.pgn
+
+  app:
+    name: Windows app
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Install the MAUI workload
+        run: dotnet workload install maui-windows
+
+      - name: Build
+        run: dotnet build ChessAnalyzer --configuration Release
+
+      - name: Download Stockfish
+        run: |
+          $zip = "$env:RUNNER_TEMP\stockfish.zip"
+          Invoke-WebRequest "$env:STOCKFISH_URL/stockfish-windows-x86-64-universal.zip" -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne '3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7') { throw 'Wrong checksum.' }
+          Expand-Archive $zip "$env:RUNNER_TEMP\stockfish"
+          $engine = Get-ChildItem "$env:RUNNER_TEMP\stockfish" -Recurse -Filter 'stockfish*.exe' | Select-Object -First 1
+          "STOCKFISH_PATH=$($engine.FullName)" >> $env:GITHUB_ENV
+
+      - name: Start the app, replay and analyse the sample game
+        run: .github/scripts/smoke-test.ps1 -Screenshot "$env:RUNNER_TEMP\app.png"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: app-screenshot
+          path: ${{ runner.temp }}/app.png
+          if-no-files-found: ignore

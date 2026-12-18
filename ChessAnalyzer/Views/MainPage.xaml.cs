@@ -1,26 +1,12 @@
-﻿using ChessAnalyzer.ViewModel;
+using ChessAnalyzer.ViewModels;
 
-namespace ChessAnalyzer.Views
+namespace ChessAnalyzer.Views;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage(MainViewModel viewModel)
     {
-        private readonly Color _defaultColor = Colors.LightBlue;
-        private readonly Color _selectedColor = Colors.DarkBlue;
-        public MainPage(MainViewModel viewModel)
-        {
-            InitializeComponent();
-            BindingContext = viewModel;
-        }
-
-        private void PseudoEntry_OnTextChanged(object? sender, TextChangedEventArgs e)
-        {
-            if (string.IsNullOrEmpty(PseudoEntry.Text))
-            {
-                SubmitButton.BackgroundColor = _defaultColor;
-                return;
-            }
-
-            SubmitButton.BackgroundColor = _selectedColor;
-        }
+        InitializeComponent();
+        BindingContext = viewModel;
     }
 }
